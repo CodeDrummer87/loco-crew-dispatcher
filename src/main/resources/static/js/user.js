@@ -20,17 +20,20 @@ let currentOpenModal = null;
 const employeeTableBody = document.getElementById('employeesTableBody');
 
 // cобытие, которое срабатывает, когда вcя HTML-страница загрузилась
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
     const payload = requireRole('ROLE_USER');
     if (!payload) return;
 
-    startTokenWatcher();    // проверяет валидность токена каждые 30 сек
+    const userName = document.getElementById('userName');
+    userName.innerText = await getCurrentUserName();
 
-    document.getElementById('logoutBtn').addEventListener('click', logout);
+    await startTokenWatcher();    // проверяет валидность токена каждые 30 сек
+
+    await document.getElementById('logoutBtn').addEventListener('click', logout);
 
     // функция для открытия модального окна
-    function openModal(modal, activeButton) {
+    await function openModal(modal, activeButton) {
         // закрываем предыдущее открытое модальное окно, если оно есть
         if (currentOpenModal) {
             closeModal(currentOpenModal);
@@ -170,4 +173,24 @@ function createRow(employee) {
     tr.appendChild(createTd(employee.positionAbbreviate));
     tr.appendChild(createTd(employee.statusTitle))
     return tr;
+}
+
+async function getCurrentUserName() {
+    try {
+        const result = await fetch('http://localhost:8080/api/v1/users/current/fullname', {
+            headers: {
+                'Accept': 'text/plain',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            }
+        });
+
+        if (!result.ok) {
+            console.error('Ошибка загрузки ФИО текущего пользователя');
+            throw new Error(`HTTP ${result.status}`);
+        }
+
+        return await result.text();
+    } catch (err) {
+        console.error('Нет соединения с сервером');
+    }
 }

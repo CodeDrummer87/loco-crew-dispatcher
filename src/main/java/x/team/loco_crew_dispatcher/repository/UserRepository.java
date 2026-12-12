@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 import x.team.loco_crew_dispatcher.dto.UserDto;
 import x.team.loco_crew_dispatcher.entity.User;
 
+import java.util.Optional;
+
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
@@ -19,4 +21,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
                WHERE u.isActive = true
             """)
     Page<UserDto> getAllUsers(Pageable pageable);
+
+    Optional<User> findByAccountUsername(String username);
 }
