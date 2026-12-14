@@ -10,6 +10,12 @@ body {
     align-items: center;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 h2 {
     color: #ffffff;
     text-align: center;
@@ -346,9 +352,29 @@ button:hover {
 }
 
 label {
-    margin: 0 0 -7px 0;
     padding: 0;
     color: #ca8803;
-    font-size: 0.7rem;
     font-family: Consolas, serif;
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.field-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.field-row > .field {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.field-row > .field input,
+.field-row > .field select {
+    width: 100%;
 }

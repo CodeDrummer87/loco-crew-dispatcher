@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     //.:: E D I T   P R O F I L E :::
     const positionSelect = document.getElementById('position');
     const positionList = sessionStorage.getItem('position-list') ?
-        sessionStorage.getItem('position-list') : await loadPositionList();
+        JSON.parse(sessionStorage.getItem('position-list')) : await loadPositionList();
     await renderPositionList(positionList, positionSelect);
 });
 
