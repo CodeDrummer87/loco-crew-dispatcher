@@ -30,7 +30,7 @@ const userTableBody = document.getElementById('usersTableBody')
 let currentPage = 0;
 
 // cобытие, которое срабатывает, когда вcя HTML-страница загрузилась
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
     const payload = requireRole('ROLE_ADMIN');
     if (!payload) return;
@@ -175,6 +175,11 @@ document.addEventListener('DOMContentLoaded', function () {
             input.value = '';
         }
 };
+    //.:: E D I T   P R O F I L E :::
+    const positionSelect = document.getElementById('position');
+    const positionList = sessionStorage.getItem('position-list') ?
+        sessionStorage.getItem('position-list') : await loadPositionList();
+    await renderPositionList(positionList, positionSelect);
 });
 
 // функция для получения списка нарядчиков
@@ -288,4 +293,43 @@ function createRow(user) {
     tr.appendChild(createTd(user.positionTitle || '—'));
     tr.appendChild(createTd(experience));
     return tr;
+}
+
+async function loadPositionList() {
+    try {
+        const result = await fetch('/api/v1/positions', {
+            headers: {
+                'Accept': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+        });
+
+        if (!result.ok) {
+            console.error('Ошибка загрузки списка должностей');
+            throw new Error(`HTTP ${result.status}`);
+        }
+
+        const positionList = await result.json();
+        sessionStorage.setItem('position-list', JSON.stringify(positionList));
+        return positionList;
+    } catch (err) {
+        console.error('Нет соединения с сервером');
+    }
+}
+
+async function renderPositionList(data, select) {
+    select.replaceChildren();
+    if (!data || data.length === 0) {
+        const option = createDefaultOption('список пуст');
+        select.appendChild(option);
+        return;
+    }
+
+    data
+        .slice()
+        .forEach(p => {
+            const opt = createOption(p.id, `${p.title}`);
+            select.appendChild(opt);
+        });
+    select.selectedIndex = 0;
 }

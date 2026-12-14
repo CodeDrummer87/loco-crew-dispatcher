@@ -80,6 +80,7 @@ form {
 
 input,
 select {
+    margin: 0;
     padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 5px;
@@ -98,6 +99,7 @@ input::placeholder {
 }
 
 select {
+    cursor: pointer;
     color: #6b6b6b;
 }
 
@@ -341,4 +343,12 @@ button:hover {
     font-size: 14px;
     background: transparent; /* убираем лишний фон, если он был у span */
     padding: 0;
+}
+
+label {
+    margin: 0 0 -7px 0;
+    padding: 0;
+    color: #ca8803;
+    font-size: 0.7rem;
+    font-family: Consolas, serif;
 }
