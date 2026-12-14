@@ -20,17 +20,17 @@ let currentOpenModal = null;
 const employeeTableBody = document.getElementById('employeesTableBody');
 
 // cобытие, которое срабатывает, когда вcя HTML-страница загрузилась
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
 
     const payload = requireRole('ROLE_USER');
     if (!payload) return;
 
-    startTokenWatcher();    // проверяет валидность токена каждые 30 сек
+    await startTokenWatcher();    // проверяет валидность токена каждые 30 сек
 
-    document.getElementById('logoutBtn').addEventListener('click', logout);
+    await document.getElementById('logoutBtn').addEventListener('click', logout);
 
     // функция для открытия модального окна
-    function openModal(modal, activeButton) {
+    await function openModal(modal, activeButton) {
         // закрываем предыдущее открытое модальное окно, если оно есть
         if (currentOpenModal) {
             closeModal(currentOpenModal);
