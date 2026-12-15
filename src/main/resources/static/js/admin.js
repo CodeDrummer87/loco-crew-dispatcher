@@ -140,19 +140,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     const patronymic = document.getElementById('patronymic');
     const personnelNumber = document.getElementById('personnelNumber');
     const dateOfEmployment = document.getElementById('dateOfEmployment');
-
-    // lastName.onkeydown = (e) => {
-    //     inputText(e, this, firstName);
-    // }
+    
     lastName.onkeydown = function(e) {
-        if (e.key === ' ' && lastName.value.slice(-1) === ' ') {
-            e.preventDefault();
-        }
-        if(!(/^(?:[А-Яа-яЁё\s'-]|Backspace|ArrowRight|ArrowLeft|Tab|Enter)$/).test(e.key)) {
-            e.preventDefault();
-            if (e.key === 'Enter' || e.key === 'Tab')
-                firstName.focus();
-        }
+        inputText(e, lastName, firstName);
+    }
+    firstName.onkeydown = function(e) {
+        inputText(e, firstName, patronymic);
+    }
+    patronymic.onkeydown = function(e) {
+        inputText(e, patronymic, personnelNumber);
     }
 
     async function fillWithValues(userData) {
@@ -212,6 +208,17 @@ document.addEventListener('DOMContentLoaded', async function () {
             exs.dateOfEmployment !== inc.dateOfEmployment,
             exs.positionTitle !== incPosition
         ].some(Boolean);
+    }
+
+    function inputText(e, element, nextElement) {
+        if (e.key === ' ' && element.value.slice(-1) === ' ') {
+            e.preventDefault();
+        }
+        if(!(/^(?:[А-Яа-яЁё\s'-]|Backspace|ArrowRight|ArrowLeft|Tab|Enter)$/).test(e.key)) {
+            e.preventDefault();
+            if (e.key === 'Enter' || e.key === 'Tab')
+                nextElement.focus();
+        }
     }
 
 //endregion
@@ -369,17 +376,28 @@ async function updateUser(id, data, currentMessage) {
             body: JSON.stringify(data)
         });
 
+        let payload = null;
+        try {
+            payload = await response.json();
+        } catch (_) { }
+
         if (!response.ok) {
-            displayMessage(currentMessage, 'Ошибка обновления данных пользователя', false);
-            throw new Error(`HTTP ${response.status}`);
+            if (payload?.fieldErrors) {
+                Object.entries(payload.fieldErrors).forEach(([field, msg]) => {
+                    displayMessage(currentMessage, msg, false);
+                });
+            } else {
+                displayMessage(currentMessage, payload?.message ?? payload?.error ?? `HTTP ${response.status}`, false);
+            }
+            return;
         }
 
-        const updatedUser = await response.json();
-        sessionStorage.setItem('current-user', JSON.stringify(updatedUser));
-        document.getElementById('userName').innerText = updatedUser.fullName + ' (' + updatedUser.personnelNumber + ')';
+        sessionStorage.setItem('current-user', JSON.stringify(payload));
+        document.getElementById('userName').innerText = payload.fullName + ' (' + payload.personnelNumber + ')';
         displayMessage(currentMessage, 'Данные обновлены', true);
-        return updatedUser;
-    } catch (error) {
-        displayMessage(currentMessage, error.message, false);
+        return payload;
+    } catch (e) {
+        console.error(e);
+        displayMessage(currentMessage, 'Сетевая ошибка. Проверьте соединение', false);
     }
 }
