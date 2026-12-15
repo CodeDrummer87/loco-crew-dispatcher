@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             input.value = '';
         }
 };
-    //.:: E D I T   P R O F I L E :::
+//region .:: E D I T   P R O F I L E :::
+
     const positionSelect = document.getElementById('position');
     const positionList = sessionStorage.getItem('position-list') ?
         JSON.parse(sessionStorage.getItem('position-list')) : await loadPositionList();
@@ -200,6 +201,23 @@ document.addEventListener('DOMContentLoaded', async function () {
         );
         dateOfEmployment.value = userData.dateOfEmployment;
     }
+
+    const updateProfileBtn = document.getElementById('updateProfileBtn');
+    updateProfileBtn.onclick = async function() {
+        const data = {
+            fullName: `${lastName.value} ${firstName.value} ${patronymic.value}`,
+            personnelNumber: personnelNumber.value,
+            dateOfEmployment: dateOfEmployment.value,
+            positionId: positionSelect.value
+        }
+
+        //.:: Проверка на уникальность значений перед отправкой
+
+        const userId = (JSON.parse(sessionStorage.getItem('current-user'))).id;
+        await updateUser(userId, data);
+    }
+
+//endregion
 });
 
 // функция для получения списка нарядчиков
@@ -352,4 +370,24 @@ async function renderPositionList(data, select) {
             select.appendChild(opt);
         });
     select.selectedIndex = 0;
+}
+
+async function updateUser(id, data) {
+    const token = localStorage.getItem('token');
+
+    const response = await fetch(`/api/v1/users/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+        });
+
+    if (!response.ok) {
+        const err = await response.json();
+        console.log(err.error);
+    }
+
+    return await response.json();
 }
