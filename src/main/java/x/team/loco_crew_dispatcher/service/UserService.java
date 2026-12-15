@@ -7,9 +7,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import x.team.loco_crew_dispatcher.dto.UserDto;
 import x.team.loco_crew_dispatcher.entity.User;
+import x.team.loco_crew_dispatcher.exception.user.UserNotFoundException;
 import x.team.loco_crew_dispatcher.repository.UserRepository;
+
+import java.util.Optional;
 
 
 @Service
@@ -22,9 +26,21 @@ public class UserService {
         return userRepository.getAllUsers(pageable);
     }
 
-    public String getUserFullName(String username) {
-        User user = userRepository.findByAccountUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Пользователь " + username + " не найден"));
-        return user.getFullName() + " (таб.№ " + user.getPersonnelNumber() + ")";
+    @Transactional
+    public UserDto getUser(String username) {
+        return userRepository.findByAccountUsername(username)
+                .map(this::toDto)
+                .orElseThrow(() -> new UserNotFoundException(username));
+    }
+
+
+    //.:: При дублировании создать Bean или использовать MapStruct
+    private UserDto toDto(User u) {
+        return new UserDto(
+                u.getId(),
+                u.getFullName(),
+                u.getPersonnelNumber(),
+                u.getDateOfEmployment(),
+                u.getPosition().getTitle());
     }
 }

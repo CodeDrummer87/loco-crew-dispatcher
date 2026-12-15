@@ -1,14 +1,16 @@
 document.addEventListener('DOMContentLoaded', async function () {
 
     const userName = document.getElementById('userName');
-    userName.innerText = await getCurrentUserName();
+    const user = sessionStorage.getItem('current-user') ?
+        JSON.parse(sessionStorage.getItem('current-user')) : await getCurrentUser();
+    userName.innerText = user.fullName + ' (' + user.personnelNumber + ')';
 });
 
-async function getCurrentUserName() {
+async function getCurrentUser() {
     try {
-        const result = await fetch('http://localhost:8080/api/v1/users/current/fullname', {
+        const result = await fetch('/api/v1/users/current', {
             headers: {
-                'Accept': 'text/plain',
+                'Accept': 'application/json',
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
             }
         });
@@ -18,7 +20,9 @@ async function getCurrentUserName() {
             throw new Error(`HTTP ${result.status}`);
         }
 
-        return await result.text();
+        const user = await result.json();
+        sessionStorage.setItem('current-user', JSON.stringify(user));
+        return user;
     } catch (err) {
         console.error('Нет соединения с сервером');
     }

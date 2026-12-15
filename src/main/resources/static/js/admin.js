@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     // кнопка Редактировать профиль открывает окно profileModal
     editProfileBtn.onclick = function () {
         openModal(profileModal, editProfileBtn);
+        fillWithValues(JSON.parse(sessionStorage.getItem('current-user')));
     };
 
     // кнопка Сотрудники открывает окно employeesModal
@@ -180,6 +181,25 @@ document.addEventListener('DOMContentLoaded', async function () {
     const positionList = sessionStorage.getItem('position-list') ?
         JSON.parse(sessionStorage.getItem('position-list')) : await loadPositionList();
     await renderPositionList(positionList, positionSelect);
+
+    const lastName = document.getElementById('lastName');
+    const firstName = document.getElementById('firstName');
+    const patronymic = document.getElementById('patronymic');
+    const personnelNumber = document.getElementById('personnelNumber');
+    const dateOfEmployment = document.getElementById('dateOfEmployment');
+
+    async function fillWithValues(userData) {
+        const fullName = userData.fullName.split(' ');
+
+        lastName.value = fullName[0];
+        firstName.value = fullName[1];
+        patronymic.value = fullName[2];
+        personnelNumber.value = userData.personnelNumber;
+        positionSelect.selectedIndex = Array.from(positionSelect.options).findIndex(
+            o => o.textContent === userData.positionTitle
+        );
+        dateOfEmployment.value = userData.dateOfEmployment;
+    }
 });
 
 // функция для получения списка нарядчиков

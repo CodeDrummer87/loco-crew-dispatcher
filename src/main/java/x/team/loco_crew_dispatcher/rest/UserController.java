@@ -12,6 +12,8 @@ import x.team.loco_crew_dispatcher.dto.UserDto;
 import x.team.loco_crew_dispatcher.security.entity.Account;
 import x.team.loco_crew_dispatcher.service.UserService;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/v1/users")
 public class UserController {
@@ -34,11 +36,11 @@ public class UserController {
         return ResponseEntity.ok((userService.getUserPage(page, size, sortBy)));
     }
 
-    @GetMapping("/current/fullname")
-    public ResponseEntity<String> getUserFullName(Authentication auth) {
-        if (auth == null || !(auth.getPrincipal() instanceof Account)) {
+    @GetMapping("/current")
+    public ResponseEntity<UserDto> getUserFullName(Authentication auth) {
+        if (auth == null || !(auth.getPrincipal() instanceof Account)) {    //.:: endpoint is open
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        return ResponseEntity.ok(userService.getUserFullName(auth.getName()));
+        return ResponseEntity.ok(userService.getUser(auth.getName()));
     }
 }
