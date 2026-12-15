@@ -46,10 +46,16 @@ function createOption(val, content) {
     return option;
 }
 
+let timerId = null;
 function displayMessage(element, message, success) {
     element.style.color = success ? 'yellowgreen' : 'indianred';
     element.innerText = message;
-    setTimeout(function() {
+
+    if (timerId !== null) {
+        clearTimeout(timerId);   // отменяем предыдущий
+    }
+    timerId = setTimeout(function() {
+        timerId = null;
         element.innerText = '\u00A0';
     }, 3000);
 }

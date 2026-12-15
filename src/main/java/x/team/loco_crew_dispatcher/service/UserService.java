@@ -13,6 +13,7 @@ import x.team.loco_crew_dispatcher.entity.Position;
 import x.team.loco_crew_dispatcher.entity.User;
 import x.team.loco_crew_dispatcher.exception.position.PositionNotFoundException;
 import x.team.loco_crew_dispatcher.exception.user.AccessDeniedException;
+import x.team.loco_crew_dispatcher.exception.user.UserAlreadyExistException;
 import x.team.loco_crew_dispatcher.exception.user.UserNotFoundException;
 import x.team.loco_crew_dispatcher.repository.PositionRepository;
 import x.team.loco_crew_dispatcher.repository.UserRepository;
@@ -50,6 +51,11 @@ public class UserService {
 
         if (!isAdmin && !isSelf) {
             throw new AccessDeniedException(".:: Нет прав для изменения пользовательских данных");
+        }
+
+        if (!user.getPersonnelNumber().equals(userUpdateDto.personnelNumber()) &&
+                userRepository.existsUserByPersonnelNumber(userUpdateDto.personnelNumber())) {
+            throw new UserAlreadyExistException(".:: Табельный номер уже используется");
         }
 
         if (!Objects.equals(user.getFullName(), userUpdateDto.fullName())) {

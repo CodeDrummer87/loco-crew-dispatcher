@@ -150,6 +150,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     patronymic.onkeydown = function(e) {
         inputText(e, patronymic, personnelNumber);
     }
+    personnelNumber.onkeydown = function(e) {
+        inputDigits(e, personnelNumber, 8);
+    }
 
     async function fillWithValues(userData) {
         const fullName = userData.fullName.split(' ');
@@ -174,10 +177,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             positionId: positionSelect.value
         }
 
-        const fullName = data.fullName.trim().split(' ');
-        if (fullName.length < 3) {
-            displayMessage(currentMessage, 'Введите ФИО полностью', false);
-            return;
+        const fullName = data.fullName.trim().split(' ')
+        for (const value of fullName) {
+            if (value.trim() === '') {
+                displayMessage(currentMessage, 'Введите ФИО полностью', false);
+                return;
+            }
         }
         if (data.personnelNumber.trim() === '') {
             displayMessage(currentMessage, 'Введите табельный номер', false);
@@ -218,6 +223,19 @@ document.addEventListener('DOMContentLoaded', async function () {
             e.preventDefault();
             if (e.key === 'Enter' || e.key === 'Tab')
                 nextElement.focus();
+        }
+    }
+
+    function inputDigits(e, field, numberOfDigits) {
+        const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight'];
+        if (allowedKeys.includes(e.key)) {
+            if (e.key.includes('Enter') || e.key.includes('Tab')) {
+                positionSelect.focus();
+            }
+            return;
+        }
+        if(!/^\d$/.test(e.key) || field.value.length > numberOfDigits - 1) {
+            e.preventDefault();
         }
     }
 
@@ -376,26 +394,20 @@ async function updateUser(id, data, currentMessage) {
             body: JSON.stringify(data)
         });
 
-        let payload = null;
-        try {
-            payload = await response.json();
-        } catch (_) { }
-
-        if (!response.ok) {
-            if (payload?.fieldErrors) {
-                Object.entries(payload.fieldErrors).forEach(([field, msg]) => {
-                    displayMessage(currentMessage, msg, false);
-                });
-            } else {
-                displayMessage(currentMessage, payload?.message ?? payload?.error ?? `HTTP ${response.status}`, false);
+        if (response.ok) {
+            const updatedUser = await response.json();
+            if (updatedUser) {
+                sessionStorage.setItem('current-user', JSON.stringify(updatedUser));
+                document.getElementById('userName').innerText = updatedUser.fullName + ' (' + updatedUser.personnelNumber + ')';
+                displayMessage(currentMessage, 'Данные обновлены', true);
+                return updatedUser;
             }
-            return;
         }
 
-        sessionStorage.setItem('current-user', JSON.stringify(payload));
-        document.getElementById('userName').innerText = payload.fullName + ' (' + payload.personnelNumber + ')';
-        displayMessage(currentMessage, 'Данные обновлены', true);
-        return payload;
+        const err = await  response.json().catch(() => ({}));
+        displayMessage(currentMessage, err.error, false);
+        return false;
+
     } catch (e) {
         console.error(e);
         displayMessage(currentMessage, 'Сетевая ошибка. Проверьте соединение', false);
