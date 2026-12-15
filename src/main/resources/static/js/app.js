@@ -45,3 +45,11 @@ function createOption(val, content) {
 
     return option;
 }
+
+function displayMessage(element, message, success) {
+    element.style.color = success ? 'yellowgreen' : 'indianred';
+    element.innerText = message;
+    setTimeout(function() {
+        element.innerText = '\u00A0';
+    }, 3000);
+}

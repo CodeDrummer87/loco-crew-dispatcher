@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     await document.getElementById('logoutBtn').addEventListener('click', logout);
 
     // функция для открытия модального окна
-    await function openModal(modal, activeButton) {
+    function openModal(modal, activeButton) {
         // закрываем предыдущее открытое модальное окно, если оно есть
         if (currentOpenModal) {
             closeModal(currentOpenModal);

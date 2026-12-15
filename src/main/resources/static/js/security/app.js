@@ -72,3 +72,14 @@ function redirectByRole(payload) {
         window.location.href = '/user';
     }
 }
+
+function inputText(e, element, nextElement) {
+    if (e.key === ' ' && element.value.slice(-1) === ' ') {
+        e.preventDefault();
+    }
+    if(!(/^(?:[А-Яа-яЁё\s'-]|Backspace|ArrowRight|ArrowLeft|Tab|Enter)$/).test(e.key)) {
+        e.preventDefault();
+        if (e.key === 'Enter' || e.key === 'Tab')
+            nextElement.focus();
+    }
+}

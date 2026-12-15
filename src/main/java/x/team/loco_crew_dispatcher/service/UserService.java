@@ -64,10 +64,15 @@ public class UserService {
             user.setDateOfEmployment(userUpdateDto.dateOfEmployment());
         }
 
-        if (!Objects.equals(user.getPosition().getId(), userUpdateDto.positionId())) {
-            user.getPosition().setId(userUpdateDto.positionId());
-        }
+        if (!Objects.equals(
+                user.getPosition() != null ? user.getPosition().getId() : null,
+                userUpdateDto.positionId())) {
 
+            Position newPosition = positionRepository.findById(userUpdateDto.positionId())
+                    .orElseThrow(() -> new PositionNotFoundException("Должность [" + userUpdateDto.positionId() + "] не найдена"));
+
+            user.setPosition(newPosition);
+        }
         User saved = userRepository.save(user);
 
         return toDto(saved);
