@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const patronymic = document.getElementById('patronymic');
     const personnelNumber = document.getElementById('personnelNumber');
     const dateOfEmployment = document.getElementById('dateOfEmployment');
-    
+
     lastName.onkeydown = function(e) {
         inputText(e, lastName, firstName);
     }
