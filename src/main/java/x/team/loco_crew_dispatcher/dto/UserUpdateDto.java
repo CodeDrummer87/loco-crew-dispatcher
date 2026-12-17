@@ -19,5 +19,4 @@ public record UserUpdateDto(
 
         @NotNull(message = "Наличие должности обязательно для пользователя")
         Long positionId
-) {
-}
+) {}

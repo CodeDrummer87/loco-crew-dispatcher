@@ -404,7 +404,7 @@ async function updateUser(id, data, currentMessage) {
             }
         }
 
-        const err = await  response.json().catch(() => ({}));
+        const err = await  response.json().catch(() => {});
         displayMessage(currentMessage, err.error, false);
         return false;
 
