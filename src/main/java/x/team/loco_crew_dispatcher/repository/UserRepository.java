@@ -23,4 +23,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Page<UserDto> getAllUsers(Pageable pageable);
 
     Optional<User> findByAccountUsername(String username);
+    Boolean existsUserByPersonnelNumber(Integer personnelNumber);
 }

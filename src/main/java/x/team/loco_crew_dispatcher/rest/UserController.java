@@ -1,26 +1,27 @@
 package x.team.loco_crew_dispatcher.rest;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 import x.team.loco_crew_dispatcher.dto.UserDto;
+import x.team.loco_crew_dispatcher.dto.UserUpdateDto;
 import x.team.loco_crew_dispatcher.security.entity.Account;
 import x.team.loco_crew_dispatcher.service.UserService;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/v1/users")
+@RequiredArgsConstructor
 public class UserController {
 
     private final UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
 
     @GetMapping()
     public ResponseEntity<Page<UserDto>> findAllUsers(
@@ -34,11 +35,22 @@ public class UserController {
         return ResponseEntity.ok((userService.getUserPage(page, size, sortBy)));
     }
 
-    @GetMapping("/current/fullname")
-    public ResponseEntity<String> getUserFullName(Authentication auth) {
-        if (auth == null || !(auth.getPrincipal() instanceof Account)) {
+    @GetMapping("/current")
+    public ResponseEntity<UserDto> getUserFullName(Authentication auth) {
+        if (auth == null || !(auth.getPrincipal() instanceof Account)) {    //.:: endpoint is open
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        return ResponseEntity.ok(userService.getUserFullName(auth.getName()));
+        return ResponseEntity.ok(userService.getUser(auth.getName()));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserDto> updateUser(
+            @PathVariable Long id,
+            @Valid @RequestBody UserUpdateDto userUpdateDto,
+            @AuthenticationPrincipal Account account
+    ) {
+        UserDto updated = userService.updateUser(id, userUpdateDto, account);
+        return ResponseEntity.ok(updated);
+    }
+
 }

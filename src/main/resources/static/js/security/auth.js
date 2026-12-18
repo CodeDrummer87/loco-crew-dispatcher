@@ -61,6 +61,7 @@ function requireRole(requiredRole) {
 function logout() {
     localStorage.removeItem(TOKEN_KEY);
     window.location.href = '/login';
+    sessionStorage.removeItem('current-user');
 }
 
 /**
