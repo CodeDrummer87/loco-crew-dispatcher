@@ -178,11 +178,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
 
         const fullName = data.fullName.trim().split(' ')
-        for (const value of fullName) {
-            if (value.trim() === '') {
-                displayMessage(currentMessage, 'Введите ФИО полностью', false);
-                return;
-            }
+        if (!fullName[0] || !fullName[1] || !fullName[2]) {
+            displayMessage(currentMessage, 'Введите ФИО полностью', false);
+            return;
         }
         if (data.personnelNumber.trim() === '') {
             displayMessage(currentMessage, 'Введите табельный номер', false);
@@ -405,7 +403,7 @@ async function updateUser(id, data, currentMessage) {
         }
 
         const err = await  response.json().catch(() => {});
-        displayMessage(currentMessage, err.error, false);
+        displayMessage(currentMessage, err.error, false);S
         return false;
 
     } catch (e) {
