@@ -10,6 +10,12 @@ body {
     align-items: center;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 h2 {
     color: #ffffff;
     text-align: center;
@@ -80,6 +86,7 @@ form {
 
 input,
 select {
+    margin: 0;
     padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 5px;
@@ -98,6 +105,7 @@ input::placeholder {
 }
 
 select {
+    cursor: pointer;
     color: #6b6b6b;
 }
 
@@ -341,4 +349,32 @@ button:hover {
     font-size: 14px;
     background: transparent; /* убираем лишний фон, если он был у span */
     padding: 0;
+}
+
+label {
+    padding: 0;
+    color: #ca8803;
+    font-family: Consolas, serif;
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.field-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.field-row > .field {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.field-row > .field input,
+.field-row > .field select {
+    width: 100%;
 }

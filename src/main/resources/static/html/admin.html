@@ -27,31 +27,59 @@
 
             <div id="profileModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Редактирование профиля</h3>
                     <form id="profileForm">
 
-                        <input type="text" id="lastName" placeholder="Введите фамилию">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="lastName">Фамилия</label>
+                                <input type="text" id="lastName" placeholder="Фамилия" autocomplete="off">
+                            </div>
 
-                        <input type="text" id="firstName" placeholder="Введите имя">
+                            <div class="field">
+                                <label for="firstName">Имя</label>
+                                <input type="text" id="firstName" placeholder="Имя" autocomplete="off">
+                            </div>
 
-                        <input type="text" id="middleName" placeholder="Введите отчество">
+                            <div class="field">
+                                <label for="patronymic">Отчество</label>
+                                <input type="text" id="patronymic" placeholder="Отчество" autocomplete="off">
+                            </div>
+                        </div>
 
-                        <input type="text" id="position" placeholder="Введите должность">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="personnelNumber">Табельный номер</label>
+                                <input type="text" id="personnelNumber" placeholder="Таб.№" autocomplete="off">
+                            </div>
+                            <div class="field">
+                                <label for="position">Должность</label>
+                                <select id="position" required>
+                                    <option value="" disabled selected>Загрузка…</option>
+                                </select>
+                            </div>
+                        </div>
 
-                        <input type="date" id="appointmentDate">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="dateOfEmployment">Дата трудоустройства</label>
+                                <input type="date" id="dateOfEmployment">
+                            </div>
+                        </div>
 
                         <div class="modal-buttons">
                             <button type="button" id="clearProfileBtn" class="btn-clear">Очистить</button>
-                            <button id="saveProfileBtn" class="btn-save">Сохранить</button>
+                            <button id="updateProfileBtn" class="btn-save">Сохранить</button>
                         </div>
                     </form>
+                    <p id="currentMessage">&nbsp;</p>
                 </div>
             </div>
 
             <div id="employeesModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Сотрудники</h3>
 
                     <div class="modal-buttons">
@@ -87,7 +115,7 @@
 
             <div id="workScheduleModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>График работы нарядчиков</h3>
                     <p class="empty-message">Здесь будет таблица графика работы нарядчиков</p>
                 </div>
@@ -95,7 +123,7 @@
 
             <div id="orderFileModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Файл наряда</h3>
                     <div id="orderFileContent">
                         <p class="empty-message">Здесь будет таблица файла наряда</p>
