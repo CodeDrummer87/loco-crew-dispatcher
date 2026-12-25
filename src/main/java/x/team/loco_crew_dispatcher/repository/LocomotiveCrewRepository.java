@@ -1,5 +1,7 @@
 package x.team.loco_crew_dispatcher.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -30,7 +32,7 @@ public interface LocomotiveCrewRepository extends JpaRepository<LocomotiveCrew, 
     LEFT JOIN lc.driverAssistant
     LEFT JOIN lc.understudy
            """)
-    List<LocomotiveCrewDto> getAllLocomotiveCrews();
+    Page<LocomotiveCrewDto> getAllLocomotiveCrews(Pageable pageable);
 
     @Query("""
                 SELECT COUNT(l)
