@@ -1,10 +1,8 @@
 package x.team.loco_crew_dispatcher.rest;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import x.team.loco_crew_dispatcher.dto.LocomotiveCrewDto;
 import x.team.loco_crew_dispatcher.entity.CrewStatus;
 import x.team.loco_crew_dispatcher.service.LocomotiveCrewService;
@@ -27,8 +25,15 @@ public class LocomotiveCrewController {
     }
 
     @GetMapping
-    public ResponseEntity<List<LocomotiveCrewDto>> findAllLocomotiveCrews() {
-        return ResponseEntity.ok(locomotiveCrewService.getLocomotiveCrewList());
+    public ResponseEntity<Page<LocomotiveCrewDto>> findAllLocomotiveCrews(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "8") int size,
+            @RequestParam(defaultValue = "id") String sortBy) {
+
+        if (page < 0) page = 0;
+        if (size < 1 || size > 50) size = 8;
+
+        return ResponseEntity.ok(locomotiveCrewService.getLocomotiveCrewPage(page, size, sortBy));
     }
 
     @GetMapping("/count/single-driver")

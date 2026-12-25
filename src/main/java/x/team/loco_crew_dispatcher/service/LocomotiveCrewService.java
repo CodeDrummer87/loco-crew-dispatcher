@@ -1,5 +1,9 @@
 package x.team.loco_crew_dispatcher.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import x.team.loco_crew_dispatcher.dto.LocomotiveCrewDto;
 import x.team.loco_crew_dispatcher.entity.CrewStatus;
@@ -20,8 +24,9 @@ public class LocomotiveCrewService {
         return locomotiveCrewRepository.count();
     }
 
-    public List<LocomotiveCrewDto> getLocomotiveCrewList() {
-        return locomotiveCrewRepository.getAllLocomotiveCrews();
+    public Page<LocomotiveCrewDto> getLocomotiveCrewPage(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy).ascending());
+        return locomotiveCrewRepository.getAllLocomotiveCrews(pageable);
     }
 
     public long getSingleDriverCount() {
