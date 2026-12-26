@@ -9,8 +9,6 @@ import x.team.loco_crew_dispatcher.dto.LocomotiveCrewDto;
 import x.team.loco_crew_dispatcher.entity.CrewStatus;
 import x.team.loco_crew_dispatcher.repository.LocomotiveCrewRepository;
 
-import java.util.List;
-
 @Service
 public class LocomotiveCrewService {
 

@@ -15,17 +15,18 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     long count();
 
     @Query("""
-             SELECT NEW  x.team.loco_crew_dispatcher.dto.EmployeeDto(
-                        e.id,
-                        e.fullName,
-                        e.personnelNumber,
-                        p.title,
-                        p.abbreviate,
-                        e.status)
-              FROM Employee e
-              JOIN e.position p
-              WHERE e.isActive = true
-           """)
+              SELECT NEW  x.team.loco_crew_dispatcher.dto.EmployeeDto(
+                         e.id,
+                         e.fullName,
+                         e.personnelNumber,
+                         p.title,
+                         p.abbreviate,
+                         e.status,
+                         e.columnNumber)
+               FROM Employee e
+               JOIN e.position p
+               WHERE e.isActive = true
+            """)
     Page<EmployeeDto> getAllEmployees(Pageable pageable);
 
     long countByPositionId(Long positionId);

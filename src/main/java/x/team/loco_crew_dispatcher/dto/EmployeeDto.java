@@ -17,10 +17,11 @@ public class EmployeeDto {
     private String positionAbbreviate;
     //private Boolean isActive;
     private String statusTitle;
+    private Integer columnNumber;
 
     public EmployeeDto(Long id, String fullName, Integer personnelNumber,
                        String positionTitle, String positionAbbreviate, //Boolean isActive,
-                       Status statusTitle) {
+                       Status statusTitle, Integer columnNumber) {
         this.id = id;
         this.fullName = fullName;
         this.personnelNumber = personnelNumber;
@@ -28,5 +29,6 @@ public class EmployeeDto {
         this.positionAbbreviate = positionAbbreviate;
         //this.isActive = isActive;
         this.statusTitle = statusTitle.getTitle();
+        this.columnNumber = columnNumber;
     }
 }

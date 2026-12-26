@@ -32,4 +32,7 @@ public class Employee {
     @Enumerated(EnumType.ORDINAL)
     @Column(name = "status_id")
     private Status status;
+
+    @Column(name = "column_number")
+    private Integer columnNumber;
 }
