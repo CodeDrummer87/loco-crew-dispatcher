@@ -7,8 +7,6 @@ import x.team.loco_crew_dispatcher.dto.LocomotiveCrewDto;
 import x.team.loco_crew_dispatcher.entity.CrewStatus;
 import x.team.loco_crew_dispatcher.service.LocomotiveCrewService;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/locomotive-crews")
 public class LocomotiveCrewController {

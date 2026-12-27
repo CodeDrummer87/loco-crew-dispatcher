@@ -13,8 +13,6 @@ import x.team.loco_crew_dispatcher.dto.UserUpdateDto;
 import x.team.loco_crew_dispatcher.security.entity.Account;
 import x.team.loco_crew_dispatcher.service.UserService;
 
-import java.util.Optional;
-
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
