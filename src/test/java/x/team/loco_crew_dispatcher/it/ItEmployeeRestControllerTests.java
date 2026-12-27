@@ -63,6 +63,7 @@ public class ItEmployeeRestControllerTests {
         first.setPosition(position);
         first.setIsActive(true);
         first.setStatus(Status.WORKING);
+        first.setColumnNumber(1);
         employeeRepository.save(first);
 
         Employee second = new Employee();
@@ -71,6 +72,7 @@ public class ItEmployeeRestControllerTests {
         second.setPosition(position);
         second.setIsActive(true);
         second.setStatus(Status.WORKING);
+        second.setColumnNumber(1);
         employeeRepository.save(second);
 
         Employee third = new Employee();
@@ -79,6 +81,7 @@ public class ItEmployeeRestControllerTests {
         third.setPosition(position);
         third.setIsActive(true);
         third.setStatus(Status.WORKING);
+        third.setColumnNumber(1);
         employeeRepository.save(third);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees/count"));
@@ -114,6 +117,7 @@ public class ItEmployeeRestControllerTests {
         first.setPosition(position);
         first.setIsActive(true);
         first.setStatus(Status.WORKING);
+        first.setColumnNumber(1);
         employeeRepository.save(first);
 
         Employee second = new Employee();
@@ -122,6 +126,7 @@ public class ItEmployeeRestControllerTests {
         second.setPosition(position);
         second.setIsActive(true);
         second.setStatus(Status.WORKING);
+        second.setColumnNumber(1);
         employeeRepository.save(second);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees"));
@@ -136,7 +141,8 @@ public class ItEmployeeRestControllerTests {
                 .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].personnelNumber", CoreMatchers.notNullValue()))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].positionTitle", CoreMatchers.is("Машинист")))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].positionAbbreviate", CoreMatchers.is("ТЧМ")))
-                .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].statusTitle", CoreMatchers.is("работает")));
+                .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].statusTitle", CoreMatchers.is("работает")))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.content[0].columnNumber", CoreMatchers.is(1)));
     }
 
     @Test
@@ -151,6 +157,7 @@ public class ItEmployeeRestControllerTests {
         alekseev.setPosition(position);
         alekseev.setIsActive(true);
         alekseev.setStatus(Status.WORKING);
+        alekseev.setColumnNumber(1);
         employeeRepository.save(alekseev);
 
         Employee borisov = new Employee();
@@ -159,6 +166,7 @@ public class ItEmployeeRestControllerTests {
         borisov.setPosition(position);
         borisov.setIsActive(true);
         borisov.setStatus(Status.WORKING);
+        borisov.setColumnNumber(1);
         employeeRepository.save(borisov);
 
         Employee vladimirov = new Employee();
@@ -167,6 +175,7 @@ public class ItEmployeeRestControllerTests {
         vladimirov.setPosition(position);
         vladimirov.setIsActive(true);
         vladimirov.setStatus(Status.WORKING);
+        vladimirov.setColumnNumber(1);
         employeeRepository.save(vladimirov);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees")
@@ -194,6 +203,7 @@ public class ItEmployeeRestControllerTests {
         ivanov.setPosition(position);
         ivanov.setIsActive(true);
         ivanov.setStatus(Status.WORKING);
+        ivanov.setColumnNumber(1);
         employeeRepository.save(ivanov);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees")
@@ -217,6 +227,7 @@ public class ItEmployeeRestControllerTests {
         active.setPosition(position);
         active.setIsActive(true);
         active.setStatus(Status.WORKING);
+        active.setColumnNumber(1);
         employeeRepository.save(active);
 
         Employee inactive = new Employee();
@@ -225,6 +236,7 @@ public class ItEmployeeRestControllerTests {
         inactive.setPosition(position);
         inactive.setIsActive(false);
         inactive.setStatus(Status.WORKING);
+        inactive.setColumnNumber(1);
         employeeRepository.save(inactive);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees"));
@@ -251,6 +263,7 @@ public class ItEmployeeRestControllerTests {
         first.setPosition(driverPosition);
         first.setIsActive(true);
         first.setStatus(Status.WORKING);
+        first.setColumnNumber(1);
         employeeRepository.save(first);
 
         Employee second = new Employee();
@@ -259,6 +272,7 @@ public class ItEmployeeRestControllerTests {
         second.setPosition(driverPosition);
         second.setIsActive(true);
         second.setStatus(Status.WORKING);
+        second.setColumnNumber(1);
         employeeRepository.save(second);
 
         Employee third = new Employee();
@@ -267,6 +281,7 @@ public class ItEmployeeRestControllerTests {
         third.setPosition(driverAssistantPosition);
         third.setIsActive(true);
         third.setStatus(Status.WORKING);
+        third.setColumnNumber(1);
         employeeRepository.save(third);
         //when
         ResultActions result = mockMvc.perform(get("/api/v1/employees/count/position/" + DRIVER_POSITION_ID));
@@ -289,6 +304,7 @@ public class ItEmployeeRestControllerTests {
         working.setPosition(position);
         working.setIsActive(true);
         working.setStatus(Status.WORKING);
+        working.setColumnNumber(1);
         employeeRepository.save(working);
 
         Employee sick = new Employee();
@@ -297,6 +313,7 @@ public class ItEmployeeRestControllerTests {
         sick.setPosition(position);
         sick.setIsActive(true);
         sick.setStatus(Status.SICK);
+        sick.setColumnNumber(1);
         employeeRepository.save(sick);
 
         int workingStatusId = Status.WORKING.ordinal();
