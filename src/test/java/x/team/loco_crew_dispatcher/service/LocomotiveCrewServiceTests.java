@@ -7,14 +7,17 @@ import org.mockito.BDDMockito;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import x.team.loco_crew_dispatcher.dto.LocomotiveCrewDto;
 import x.team.loco_crew_dispatcher.entity.CrewStatus;
 import x.team.loco_crew_dispatcher.repository.LocomotiveCrewRepository;
 
-import java.util.List;
-
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.any;
 
 @ExtendWith(MockitoExtension.class)
 public class LocomotiveCrewServiceTests {
@@ -58,39 +61,46 @@ public class LocomotiveCrewServiceTests {
     }
 
     @Test
-    @DisplayName("Test get locomotive crew list functionality")
+    @DisplayName("Test get locomotive crew page functionality")
     void givenLocomotiveCrews_whenGetLocomotiveCrewList_thenCrewListIsReturned() {
         //given
-        LocomotiveCrewDto locomotiveCrew1 = BDDMockito.mock(LocomotiveCrewDto.class);
-        LocomotiveCrewDto locomotiveCrew2 = BDDMockito.mock(LocomotiveCrewDto.class);
+        int page = 1;
+        int size = 8;
+        String sortBy = "id";
 
-        List<LocomotiveCrewDto> expectedLocomotiveCrews = List.of(locomotiveCrew1, locomotiveCrew2);
-        BDDMockito.given(locomotiveCrewRepository.getAllLocomotiveCrews())
+        Page<LocomotiveCrewDto> expectedLocomotiveCrews = BDDMockito.mock(Page.class);
+        BDDMockito.given(locomotiveCrewRepository.getAllLocomotiveCrews(any(Pageable.class)))
                 .willReturn(expectedLocomotiveCrews);
 
         //when
-        List<LocomotiveCrewDto> currentLocomotiveCrews = serviceUnderTest.getLocomotiveCrewList();
+        Page<LocomotiveCrewDto> currentLocomotiveCrews = serviceUnderTest.getLocomotiveCrewPage(page, size, sortBy);
 
         //then
-        assertThat(currentLocomotiveCrews).isNotNull();
-        assertThat(currentLocomotiveCrews.size()).isEqualTo(2);
-        verify(locomotiveCrewRepository).getAllLocomotiveCrews();
+        assertThat(currentLocomotiveCrews).isSameAs(expectedLocomotiveCrews);
+        verify(locomotiveCrewRepository)
+                .getAllLocomotiveCrews(PageRequest.of(page, size, Sort.by(sortBy).ascending()));
     }
 
     @Test
-    @DisplayName("Test get locomotive crew list returns empty list when repository is empty")
+    @DisplayName("Test get locomotive crew list returns empty page when repository is empty")
     void givenNoLocomotiveCrews_whenGetLocomotiveCrewList_thenEmptyListIsReturned() {
         //given
-        BDDMockito.given(locomotiveCrewRepository.getAllLocomotiveCrews())
-                .willReturn(List.of());
+        int page = 1;
+        int size = 8;
+        String sortBy = "id";
+
+        Page<LocomotiveCrewDto> emptyLocomotiveCrewPage = Page.empty();
+        BDDMockito.given(locomotiveCrewRepository.getAllLocomotiveCrews(any(Pageable.class)))
+                .willReturn(emptyLocomotiveCrewPage);
 
         //when
-        List<LocomotiveCrewDto> currentLocomotiveCrews = serviceUnderTest.getLocomotiveCrewList();
+        Page<LocomotiveCrewDto> currentLocomotiveCrews = serviceUnderTest.getLocomotiveCrewPage(page, size, sortBy);
 
         //then
         assertThat(currentLocomotiveCrews).isNotNull();
         assertThat(currentLocomotiveCrews.isEmpty()).isTrue();
-        verify(locomotiveCrewRepository).getAllLocomotiveCrews();
+        assertThat(currentLocomotiveCrews.getTotalElements()).isZero();
+        verify(locomotiveCrewRepository).getAllLocomotiveCrews(any(Pageable.class));
     }
 
     @Test
