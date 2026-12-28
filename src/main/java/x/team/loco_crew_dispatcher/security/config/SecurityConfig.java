@@ -35,6 +35,7 @@ public class SecurityConfig {
                                 "/api/v1/employees/**",
                                 "/api/v1/users/**",
                                 "/api/v1/locomotive-crews/**",
+                                "/error",
                                 "/login",
                                 "/api/v1/auth/login",
                                 "/register",
