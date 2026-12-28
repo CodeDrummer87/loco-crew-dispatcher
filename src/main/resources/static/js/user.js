@@ -208,18 +208,18 @@ document.addEventListener('DOMContentLoaded', async function () {
                 crew.driverAssistantFullName,
                 crew.driverAssistantPersonnelNumber,
                 crew.driverAssistantColumnNumber)
-            : '—'));
+            : '-'));
 
         tr.appendChild(createTd(crew.hasUnderstudy
             ? formatCrewMember(
                 crew.understudyFullName,
                 crew.understudyPersonnelNumber,
                 crew.understudyColumnNumber)
-            : '—'));
+            : '-'));
 
-        tr.appendChild(createTd(crew.tractionKindTitle || '—'));
-        tr.appendChild(createTd(crew.serviceTypeTitle || '—'));
-        tr.appendChild(createTd(crew.crewStatusTitle || '—'));
+        tr.appendChild(createTd(crew.tractionKindTitle || '-'));
+        tr.appendChild(createTd(crew.serviceTypeTitle || '-'));
+        tr.appendChild(createTd(crew.crewStatusTitle || '-'));
 
         return tr;
     }

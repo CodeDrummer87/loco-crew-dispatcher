@@ -149,8 +149,8 @@ button:hover {
 /* ----- личные кабинеты ----- */
 .modal-container {
     padding: 30px;
-    width: 90%;
-    max-width: 1200px;
+    max-width: none;
+    width: 100%;
 }
 
 .modal-header {
