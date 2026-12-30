@@ -7,14 +7,17 @@ import org.mockito.BDDMockito;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import x.team.loco_crew_dispatcher.dto.EmployeeDto;
+import x.team.loco_crew_dispatcher.entity.Employee;
+import x.team.loco_crew_dispatcher.entity.Position;
 import x.team.loco_crew_dispatcher.entity.Status;
+
 import x.team.loco_crew_dispatcher.repository.EmployeeRepository;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 
@@ -65,16 +68,31 @@ public class EmployeeServiceTests {
         int size = 10;
         String sortBy = "lastName";
 
-        Page<EmployeeDto> expectedPage = BDDMockito.mock(Page.class);
-        BDDMockito.given(employeeRepository.getAllEmployees(any(PageRequest.class)))
-                .willReturn(expectedPage);
+        Position position = new Position();
+        position.setTitle("Машинист");
+        position.setAbbreviate("ТЧМ");
+
+        Employee employee = new Employee();
+        employee.setId(1L);
+        employee.setFullName("Иванов Иван Иванович");
+        employee.setPersonnelNumber(11491);
+        employee.setPosition(position);
+        employee.setStatus(Status.WORKING);
+        employee.setColumnNumber(1);
+
+        Page<Employee> employeePage = new PageImpl<>(List.of(employee));
+
+        BDDMockito.given(employeeRepository.findAllByIsActiveTrue(any(Pageable.class)))
+                .willReturn(employeePage);
 
         //when
         Page<EmployeeDto> currentPage = employeeServiceUnderTest.getEmployeePage(page, size, sortBy);
 
         //then
-        assertThat(currentPage).isSameAs(expectedPage);
-        verify(employeeRepository).getAllEmployees(PageRequest.of(page, size, Sort.by(sortBy).ascending()));
+        assertThat(currentPage.getContent()).hasSize(1);
+        assertThat(currentPage.getContent().get(0))
+                .extracting(EmployeeDto::fullName)
+                .isEqualTo("Иванов Иван Иванович");
     }
 
     @Test

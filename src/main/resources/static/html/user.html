@@ -27,7 +27,7 @@
 
             <div id="dashboardModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Файл наряда</h3>
                     <div id="dashboardContent">
                         <p class="empty-message">Здесь будет дашборд</p>
@@ -37,7 +37,7 @@
 
             <div id="employeesModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Сотрудники</h3>
 
                     <div id="employeesTableContainer">
@@ -67,7 +67,7 @@
 
             <div id="crewsModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Бригады</h3>
 
                     <div id="crewsTableContainer">
@@ -88,13 +88,18 @@
                             </tr>
                             </tbody>
                         </table>
+                        <div class="pagination-controls">
+                            <button id="prevCrewPageBtn" disabled>< Назад</button>
+                            <span id="crewPageInfo">Страница 1 из 1</span>
+                            <button id="nextCrewPageBtn">Вперед ></button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div id="statisticsModal" class="modal">
                 <div class="modal-content">
-                    <span class="close">x</span>
+                    <span class="close">❌</span>
                     <h3>Статистика</h3>
                     <div id="statisticsContent">
                         <p class="empty-message">Здесь будут статистические данные</p>
