@@ -271,6 +271,7 @@ button:hover {
     border-radius: 8px;
     box-shadow: 0 0 0 1px #2b4578;
     overflow: hidden;
+    white-space: pre-line;
 }
 
 .data-table th,

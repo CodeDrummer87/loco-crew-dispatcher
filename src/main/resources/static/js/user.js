@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function formatCrewMember(fullName, personnelNumber, columnNumber) {
         const shortName = formatShortName(fullName);
-        return `${shortName} (таб.№ ${personnelNumber}, кол.№ ${columnNumber})`;
+        return `${shortName}\n(таб.№ ${personnelNumber}, к. ${columnNumber})`;
     }
 
     async function getCrewsPage(page = 0) {
